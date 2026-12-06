@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#17161d">
 <link rel="icon" type="image/png" href="../assets/img/5af7d0ea1a.png?v=5af7d0ea"><link rel="apple-touch-icon" href="../assets/img/5af7d0ea1a.png?v=5af7d0ea">
 <link rel="stylesheet" href="../assets/fonts.css?v=b378f25280">
-<link rel="stylesheet" href="../assets/cornnector.css?v=8f53c5ebe8">
+<link rel="stylesheet" href="../assets/cornnector.css?v=9f5a2c5360">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Cornnector", "description": "Cornnector documents feedings, sheds, pairings and clutches – including genetic results. All your information, digital. Right where you need it.", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "inLanguage": ["de", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "@id": "https://www.bleeding-edge-corns.com/#organization", "name": "Bleeding Edge Corns", "url": "https://www.bleeding-edge-corns.com/"}, "author": {"@type": "Organization", "@id": "https://www.bleeding-edge-corns.com/#organization", "name": "Bleeding Edge Corns", "url": "https://www.bleeding-edge-corns.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open the app and get going. Your data lives on your phone, not on someone else’s servers."}}, {"@type": "Question", "name": "Does Cornnector work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything is on your phone. You can feed and log even in a basement without reception."}}, {"@type": "Question", "name": "Can I move to a new phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export a backup, import it on the new phone, done. All animals, histories and clutches are back."}}, {"@type": "Question", "name": "Can I bring my collection over from Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There’s a template in the settings. Enter your animals and import the file. A preview checks every row first."}}, {"@type": "Question", "name": "Can I feed several animals at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with the feeding round: go from enclosure to enclosure, scan the label and log each feeding with a swipe. In the hub, just swipe due animals to the left."}}, {"@type": "Question", "name": "How do I delete a wrong entry?", "acceptedAnswer": {"@type": "Answer", "text": "In the animal profile under “History”, swipe the entry left. Right after that you can take it back with “Undo”."}}, {"@type": "Question", "name": "Why is the ring blinking?", "acceptedAnswer": {"@type": "Answer", "text": "The animal is past its feeding interval. You set the interval in the profile under “Feeding interval”."}}, {"@type": "Question", "name": "What’s next?", "acceptedAnswer": {"@type": "Answer", "text": "Easy handover, animal passport via QR, reptile show calendar and more. All under Outlook. Missing something? Write to us."}}]}</script>
 </head>
@@ -308,12 +308,12 @@
     <input type="hidden" name="groups[]" value="204013297096198131"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
     <div class="row2">
       <label class="f"><span>Name <i class="req" aria-hidden="true">*</i></span><input type="text" name="fields[name]" autocomplete="given-name" required aria-describedby="wl-e-n"><small class="err" id="wl-e-n"><b class="e1">Please enter your name.</b></small></label>
-      <label class="f"><span>Email <i class="req" aria-hidden="true">*</i></span><input type="email" name="fields[email]" autocomplete="email" placeholder="you@example.com" required aria-describedby="wl-e-m"><small class="err" id="wl-e-m"><b class="e1">Please enter your email address.</b><b class="e2">Please check the email address.</b></small></label>
+      <label class="f"><span>Email <i class="req" aria-hidden="true">*</i></span><input type="email" name="fields[email]" autocomplete="email" placeholder="you@example.com" required aria-describedby="wl-e-m"><small class="err" id="wl-e-m"><b class="e1">Please enter your email address.</b><b class="e2">Please check the email address.</b></small><small class="sugg" hidden></small></label>
     </div>
     <label class="chk"><input type="checkbox" id="wl-beta" name="groups[]" value="204013307789575267"><span>I’d like to test the beta early<small>From January, for iPhone or Android. You’ll get an invitation.</small></span></label>
     <div class="hp" aria-hidden="true"><input type="text" name="b_hp" tabindex="-1" value="" autocomplete="off"></div>
     <button type="submit">Join the waitlist</button>
-    <p class="sendfail" role="alert" hidden>Sorry, that didn’t work. Please try again in a moment or email us at hey@cornnector.com.</p>
+    <p class="sendfail" role="alert" hidden>Sorry, that didn’t work. Sometimes an ad blocker prevents the sign-up. <a class="wlmail" href="mailto:hey@cornnector.com">Just send us an email</a>, and we’ll add you by hand.</p>
     <p class="fine">Your details are stored with MailerLite (servers in the EU) and only used for the announcement and, if you like, the beta invitation. You can unsubscribe at any time. <i class="req">*</i> Required</p>
   </form>
   <div class="ok" role="status" tabindex="-1"><span class="okic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h3>Almost done!</h3><p>We’ve sent an email to <b class="okmail"></b> with the subject “Confirmation email”. Please click “Confirm your email” in it – only then are you on the waitlist.</p><p class="okhint">Nothing arrived? Please check your spam folder too.</p></div>
@@ -367,7 +367,9 @@ const ML_WL=ML+'204013334935110721/subscribe',ML_NL=ML+'204013405630105356/subsc
 const ML_G_WL='204013297096198131',ML_G_BETA='204013307789575267';
 function mlSend(url,fields,groups){const b=new URLSearchParams();Object.entries(fields).forEach(([k,v])=>b.append(k,v));
   (groups||[]).forEach(g=>b.append('groups[]',g));b.append('ml-submit','1');b.append('anticsrf','true');
-  return fetch(url,{method:'POST',body:b}).then(r=>r.json()).then(j=>{if(!j||!j.success)throw new Error('MailerLite');return j;});}
+  // Nach 15 s abbrechen, sonst bleibt der Button bei hängender Verbindung für immer grau
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+  return fetch(url,{method:'POST',body:b,signal:ac.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);if(!j||!j.success)throw new Error('MailerLite');return j;},e=>{clearTimeout(t);throw e;});}
 const wl=document.getElementById('wl');
 // Feldnamen wie bei MailerLite, damit das Formular auch ohne JavaScript per POST funktioniert
 const wlF={FNAME:wl.elements['fields[name]'],EMAIL:wl.elements['fields[email]']};
@@ -388,8 +390,23 @@ wl.addEventListener('submit',e=>{
   fail.hidden=true;btn.disabled=true;
   mlSend(ML_WL,{'fields[email]':m,'fields[name]':n},wl.querySelector('#wl-beta').checked?[ML_G_WL,ML_G_BETA]:[ML_G_WL])
     .then(()=>{box.querySelector('.okmail').textContent=m;box.classList.add('sent');const ok=box.querySelector('.ok');ok.focus({preventScroll:true});ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});})
-    .catch(()=>{fail.hidden=false;btn.disabled=false;});
+    .catch(()=>{const beta=wl.querySelector('#wl-beta').checked;
+      fail.querySelector('.wlmail').href='mailto:hey@cornnector.com?subject='+encodeURIComponent(WL_FB.subj)+'&body='+encodeURIComponent(WL_FB.body.replace('{n}',n).replace('{m}',m).replace('{b}',beta?WL_FB.yes:WL_FB.no));
+      fail.hidden=false;btn.disabled=false;});
 });
+// Häufige Tippfehler in der Domain (gmial.com, web.ed …): Vorschlag unter dem Feld, Klick übernimmt ihn
+(function(){const T={'gmial.com':'gmail.com','gamil.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmal.com':'gmail.com','googlemail.co':'googlemail.com',
+  'gmx.ed':'gmx.de','gmx.dee':'gmx.de','gmx.d':'gmx.de','gmx.nt':'gmx.net','web.ed':'web.de','wbe.de':'web.de','web.dee':'web.de','t-onlien.de':'t-online.de','tonline.de':'t-online.de','t-online.d':'t-online.de',
+  'hotmial.com':'hotmail.com','hotmail.co':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','outlook.co':'outlook.com','outlook.dee':'outlook.de','icloud.co':'icloud.com','icoud.com':'icloud.com','iclod.com':'icloud.com',
+  'yahooo.com':'yahoo.com','yaho.com':'yahoo.com','yahoo.dee':'yahoo.de','freenet.d':'freenet.de','online.d':'online.de'};
+  const inp=wlF.EMAIL,box=inp.closest('.f').querySelector('.sugg');let shownFor='';
+  const fix=()=>{const v=inp.value.trim(),i=v.lastIndexOf('@');const d=i>0?v.slice(i+1).toLowerCase():'';return T[d]?v.slice(0,i+1)+T[d]:'';};
+  const show=()=>{const x=fix();if(!x){box.hidden=true;box.textContent='';return false;}
+    box.innerHTML='';const [a,b]=WL_FB.sugg.split('{x}');const btn=document.createElement('button');btn.type='button';btn.textContent=x;
+    btn.addEventListener('click',()=>{inp.value=x;box.hidden=true;inp.focus();});box.append(a,btn,b);box.hidden=false;return true;};
+  inp.addEventListener('blur',show);inp.addEventListener('input',()=>{if(!box.hidden&&!fix())box.hidden=true;});
+  // Beim Absenden einmal anhalten, wenn noch ein Tippfehler drinsteht
+  wl.addEventListener('submit',e=>{const x=fix();if(x&&shownFor!==inp.value){shownFor=inp.value;show();e.preventDefault();e.stopImmediatePropagation();}},true);})();
 
 // Mehr: 3 Kacheln, dann je 3 weitere
 (function(){const g=document.querySelector('#mehr .cards'),b=document.getElementById('moreBtn');if(!g||!b)return;
@@ -416,7 +433,7 @@ wl.addEventListener('submit',e=>{
   [...r.children].forEach((c,i)=>c.style.setProperty('--i',i));let t=null;
   const play=()=>{r.classList.remove('play');void r.offsetWidth;r.classList.add('play');};
   new IntersectionObserver(es=>es.forEach(e=>{clearInterval(t);if(e.isIntersecting){play();t=setInterval(play,7000);}}),{threshold:.4}).observe(r);})();
-const WISH_NL='Newsletter: yes';const WISH_URL='../senden.php';
+const WISH_NL='Newsletter: yes';const WL_FB={subj:'Cornnector waitlist',body:'Please add me to the waitlist.\n\nName: {n}\nEmail: {m}\nBeta test: {b}\n',yes:'yes',no:'no',sugg:'Did you mean {x}?'};const WISH_URL='../senden.php';
 
 // Liste so hoch wie die Kacheln
 (function(){const m=document.getElementById('vtm');if(!m)return;const l=m.querySelector('.view.list'),t=m.querySelector('.tiles.view');

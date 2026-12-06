@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4PUG4PH38M.com.cornnector.app"
+        ],
+        "components": [
+          {
+            "/": "/a/*"
+          }
+        ]
+      }
+    ]
+  }
+}

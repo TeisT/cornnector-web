@@ -1,4 +1,14 @@
 # Erzeugt von tools/export-web.py – nicht von Hand ändern
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^cornnector\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^(.*)$ https://www.cornnector.com/$1 [R=301,L]
+  RewriteRule ^a/[0-9a-fA-F-]{36}/?$ a/index.html [L]
+</IfModule>
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
 </IfModule>

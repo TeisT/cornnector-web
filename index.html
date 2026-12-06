@@ -369,7 +369,7 @@ function mlSend(url,fields,groups){const b=new URLSearchParams();Object.entries(
   (groups||[]).forEach(g=>b.append('groups[]',g));b.append('ml-submit','1');b.append('anticsrf','true');
   // Nach 15 s abbrechen, sonst bleibt der Button bei hängender Verbindung für immer grau
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
-  return fetch(url,{method:'POST',body:b,signal:ac.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);if(!j||!j.success)throw new Error('MailerLite');return j;},e=>{clearTimeout(t);throw e;});}
+  return fetch(url,{method:'POST',body:b,signal:ac.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);if(!j||!j.success)throw new Error('Antwort: '+JSON.stringify(j).slice(0,400));return j;},e=>{clearTimeout(t);throw e;});}
 const wl=document.getElementById('wl');
 // Feldnamen wie bei MailerLite, damit das Formular auch ohne JavaScript per POST funktioniert
 const wlF={FNAME:wl.elements['fields[name]'],EMAIL:wl.elements['fields[email]']};
@@ -390,7 +390,11 @@ wl.addEventListener('submit',e=>{
   fail.hidden=true;btn.disabled=true;
   mlSend(ML_WL,{'fields[email]':m,'fields[name]':n},wl.querySelector('#wl-beta').checked?[ML_G_WL,ML_G_BETA]:[ML_G_WL])
     .then(()=>{box.querySelector('.okmail').textContent=m;box.classList.add('sent');const ok=box.querySelector('.ok');ok.focus({preventScroll:true});ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});})
-    .catch(()=>{const beta=wl.querySelector('#wl-beta').checked;
+    .catch(err=>{const beta=wl.querySelector('#wl-beta').checked;
+      // Uns Bescheid geben, damit wir die Person von Hand eintragen können (über senden.php, nur auf dem Server mit PHP)
+      try{const r=new FormData();r.append('t','Warteliste-Fehler');r.append('n',n);r.append('e',m);r.append('lang',document.documentElement.lang);
+        r.append('w','Die Anmeldung bei MailerLite hat nicht geklappt. Bitte von Hand eintragen.\n\nBeta: '+(beta?'ja':'nein')+'\nFehler: '+((err&&(err.name+': '+err.message))||'unbekannt')+'\nBrowser: '+navigator.userAgent);
+        fetch(WISH_URL,{method:'POST',body:r,keepalive:true}).catch(()=>{});}catch(_){}
       fail.querySelector('.wlmail').href='mailto:hey@cornnector.com?subject='+encodeURIComponent(WL_FB.subj)+'&body='+encodeURIComponent(WL_FB.body.replace('{n}',n).replace('{m}',m).replace('{b}',beta?WL_FB.yes:WL_FB.no));
       fail.hidden=false;btn.disabled=false;});
 });

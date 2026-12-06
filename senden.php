@@ -9,7 +9,7 @@ declare(strict_types=1);
 const EMPFAENGER = 'hey@cornnector.com';
 // Absender muss zur Domain des Servers passen, sonst landen Mails im Spam.
 const ABSENDER = 'mail@cornnector.com';
-const THEMEN = ['Neue Funktion', 'Verbesserung', 'Fehler', 'Sonstiges', 'New feature', 'Improvement', 'Bug', 'Other'];
+const THEMEN = ['Neue Funktion', 'Verbesserung', 'Fehler', 'Sonstiges', 'New feature', 'Improvement', 'Bug', 'Other', 'Warteliste-Fehler'];
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');

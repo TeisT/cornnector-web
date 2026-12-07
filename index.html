@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#17161d">
 <link rel="icon" type="image/png" href="assets/img/5af7d0ea1a.png?v=5af7d0ea"><link rel="apple-touch-icon" href="assets/img/5af7d0ea1a.png?v=5af7d0ea">
 <link rel="stylesheet" href="assets/fonts.css?v=b378f25280">
-<link rel="stylesheet" href="assets/cornnector.css?v=9f5a2c5360">
+<link rel="stylesheet" href="assets/cornnector.css?v=003870a5f2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Cornnector", "description": "Cornnector dokumentiert Fütterungen, Häutungen, Verpaarungen und Gelege – inklusive genetischer Ergebnisse. Alle Informationen digital. Direkt dort, wo du sie brauchst.", "operatingSystem": "iOS, Android", "applicationCategory": "LifestyleApplication", "inLanguage": ["de", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "@id": "https://www.bleeding-edge-corns.com/#organization", "name": "Bleeding Edge Corns", "url": "https://www.bleeding-edge-corns.com/"}, "author": {"@type": "Organization", "@id": "https://www.bleeding-edge-corns.com/#organization", "name": "Bleeding Edge Corns", "url": "https://www.bleeding-edge-corns.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Brauche ich ein Konto?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. App öffnen und loslegen. Deine Daten liegen auf deinem Handy, nicht auf fremden Servern."}}, {"@type": "Question", "name": "Funktioniert Cornnector ohne Internet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Alles liegt auf deinem Handy. Du kannst auch im Keller ohne Empfang füttern und eintragen."}}, {"@type": "Question", "name": "Kann ich auf ein neues Handy umziehen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Sicherung exportieren, auf dem neuen Handy importieren, fertig. Alle Tiere, Verläufe und Gelege sind wieder da."}}, {"@type": "Question", "name": "Kann ich meinen Bestand aus Excel übernehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. In den Einstellungen gibt es eine Vorlage. Trag deine Tiere ein und importiere die Datei. Vorher prüft eine Vorschau jede Zeile."}}, {"@type": "Question", "name": "Kann ich mehrere Tiere auf einmal füttern?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, mit der Fütterungsrunde: Du gehst von Terrarium zu Terrarium, scannst das Etikett und trägst jede Fütterung mit einem Wisch ein. Im Hub wischst du fällige Tiere einfach nach links."}}, {"@type": "Question", "name": "Wie lösche ich einen falschen Eintrag?", "acceptedAnswer": {"@type": "Answer", "text": "Im Tierprofil unter „Verlauf“ den Eintrag nach links wischen. Direkt danach kannst du das Löschen mit „Rückgängig“ zurücknehmen."}}, {"@type": "Question", "name": "Warum blinkt der Ring?", "acceptedAnswer": {"@type": "Answer", "text": "Das Tier ist über seinem Futterintervall. Das Intervall stellst du im Profil unter „Futterintervall“ ein."}}, {"@type": "Question", "name": "Was kommt als Nächstes?", "acceptedAnswer": {"@type": "Answer", "text": "Einfache Übergabe, Tierpass per QR, Börsenkalender und mehr. Alles unter Ausblick. Dir fehlt etwas? Schreib uns."}}]}</script>
 </head>
@@ -311,6 +311,7 @@
       <label class="f"><span>E-Mail <i class="req" aria-hidden="true">*</i></span><input type="email" name="fields[email]" autocomplete="email" placeholder="du@beispiel.de" required aria-describedby="wl-e-m"><small class="err" id="wl-e-m"><b class="e1">Bitte gib deine E-Mail-Adresse ein.</b><b class="e2">Bitte prüfe die E-Mail-Adresse.</b></small><small class="sugg" hidden></small></label>
     </div>
     <label class="chk"><input type="checkbox" id="wl-beta" name="groups[]" value="204013307789575267"><span>Ich möchte die Beta vorab testen<small>Ab Januar, für iPhone oder Android. Du bekommst dann eine Einladung.</small></span></label>
+    <fieldset class="plat" id="wl-plat" hidden aria-describedby="wl-e-p"><legend>Womit testest du? <i class="req" aria-hidden="true">*</i></legend><div class="seg"><label><input type="radio" name="fields[plattform]" value="iPhone"><span>iPhone</span></label><label><input type="radio" name="fields[plattform]" value="Android"><span>Android</span></label><label><input type="radio" name="fields[plattform]" value="iPhone + Android"><span>Beides</span></label></div><small class="err" id="wl-e-p"><b class="e1">Bitte wähle iPhone oder Android.</b></small></fieldset>
     <div class="hp" aria-hidden="true"><input type="text" name="b_hp" tabindex="-1" value="" autocomplete="off"></div>
     <button type="submit">Auf die Warteliste</button>
     <p class="sendfail" role="alert" hidden>Das hat leider nicht geklappt. Manchmal verhindert ein Werbeblocker die Anmeldung. <a class="wlmail" href="mailto:hey@cornnector.com">Schick uns einfach eine Mail</a>, dann tragen wir dich von Hand ein.</p>
@@ -336,7 +337,13 @@ const secs=[...document.querySelectorAll('section[id]')],as=[...l.querySelectorA
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.nav||e.target.id;as.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+k));}});},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>io.observe(s));
 // #beta (auch als Direktlink www.cornnector.com/#beta): zum Formular, Beta-Häkchen setzen
-const betaOn=()=>{document.getElementById('wl-beta').checked=true;};
+const wlPlat=document.getElementById('wl-plat'),wlBeta=document.getElementById('wl-beta');
+// Plattform-Auswahl nur mit Beta-Häkchen (Feld „Plattform“ in MailerLite)
+const platSync=()=>{wlPlat.hidden=!wlBeta.checked;if(!wlBeta.checked)wlPlat.classList.remove('bad');};
+wlBeta.addEventListener('change',platSync);
+wlPlat.addEventListener('change',()=>wlPlat.classList.remove('bad'));
+const platVal=()=>{const r=wlPlat.querySelector('input:checked');return r?r.value:'';};
+const betaOn=()=>{wlBeta.checked=true;platSync();};
 if(location.hash==='#beta')betaOn();addEventListener('hashchange',()=>{if(location.hash==='#beta')betaOn();});
 document.querySelectorAll('[data-beta]').forEach(a=>a.addEventListener('click',betaOn));
 const wf=document.getElementById('wish');
@@ -383,19 +390,21 @@ function wlCheck(focus){let first=null;for(const k of ['FNAME','EMAIL']){const i
   inp.addEventListener('blur',()=>{if(inp.closest('.f').classList.contains('bad'))wlMark(inp,wlErr[k](inp.value.trim()));});});
 wl.addEventListener('submit',e=>{
   const n=wlF.FNAME.value.trim(),m=wlF.EMAIL.value.trim();
-  if(!wlCheck(true)){e.preventDefault();return;}
   e.preventDefault();
+  const okFields=wlCheck(true),beta=wlBeta.checked,plat=platVal();
+  if(beta&&!plat){wlPlat.classList.add('bad');if(okFields)wlPlat.querySelector('input').focus();return;}
+  if(!okFields)return;
   const box=wl.closest('.wl'),btn=wl.querySelector('button'),fail=wl.querySelector('.sendfail');
   if(wl.b_hp.value){box.classList.add('sent');return;}
   fail.hidden=true;btn.disabled=true;
-  mlSend(ML_WL,{'fields[email]':m,'fields[name]':n},wl.querySelector('#wl-beta').checked?[ML_G_WL,ML_G_BETA]:[ML_G_WL])
+  mlSend(ML_WL,Object.assign({'fields[email]':m,'fields[name]':n},beta?{'fields[plattform]':plat}:{}),beta?[ML_G_WL,ML_G_BETA]:[ML_G_WL])
     .then(()=>{box.querySelector('.okmail').textContent=m;box.classList.add('sent');const ok=box.querySelector('.ok');ok.focus({preventScroll:true});ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});})
-    .catch(err=>{const beta=wl.querySelector('#wl-beta').checked;
+    .catch(err=>{
       // Uns Bescheid geben, damit wir die Person von Hand eintragen können (über senden.php, nur auf dem Server mit PHP)
       try{const r=new FormData();r.append('t','Warteliste-Fehler');r.append('n',n);r.append('e',m);r.append('lang',document.documentElement.lang);
-        r.append('w','Die Anmeldung bei MailerLite hat nicht geklappt. Bitte von Hand eintragen.\n\nBeta: '+(beta?'ja':'nein')+'\nFehler: '+((err&&(err.name+': '+err.message))||'unbekannt')+'\nBrowser: '+navigator.userAgent);
+        r.append('w','Die Anmeldung bei MailerLite hat nicht geklappt. Bitte von Hand eintragen.\n\nBeta: '+(beta?'ja ('+plat+')':'nein')+'\nFehler: '+((err&&(err.name+': '+err.message))||'unbekannt')+'\nBrowser: '+navigator.userAgent);
         fetch(WISH_URL,{method:'POST',body:r,keepalive:true}).catch(()=>{});}catch(_){}
-      fail.querySelector('.wlmail').href='mailto:hey@cornnector.com?subject='+encodeURIComponent(WL_FB.subj)+'&body='+encodeURIComponent(WL_FB.body.replace('{n}',n).replace('{m}',m).replace('{b}',beta?WL_FB.yes:WL_FB.no));
+      fail.querySelector('.wlmail').href='mailto:hey@cornnector.com?subject='+encodeURIComponent(WL_FB.subj)+'&body='+encodeURIComponent(WL_FB.body.replace('{n}',n).replace('{m}',m).replace('{b}',beta?WL_FB.yes+' ('+plat+')':WL_FB.no));
       fail.hidden=false;btn.disabled=false;});
 });
 // Häufige Tippfehler in der Domain (gmial.com, web.ed …): Vorschlag unter dem Feld, Klick übernimmt ihn

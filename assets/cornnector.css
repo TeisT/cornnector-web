@@ -269,6 +269,14 @@ footer b{color:#fff;font-weight:900;font-size:18px}
 .wl .chk{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#fff;cursor:pointer}
 .wl .chk input{width:22px;height:22px;margin:1px 0 0;accent-color:#fff;flex:none}
 .wl .chk small{display:block;color:var(--ink-copy);font-size:13px;margin-top:2px}
+.wl .plat{border:0;margin:-4px 0 0 34px;padding:0;min-width:0}.wl .plat[hidden]{display:none}
+.wl .plat legend{font-weight:600;font-size:15px;color:#fff;padding:0;margin-bottom:10px}
+.wl .seg{display:flex;gap:8px;flex-wrap:wrap}.wl .seg label{cursor:pointer;position:relative}
+.wl .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.wl .seg span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;background:#24222e;border:1px solid #3a3846;color:#fff;font-size:16px;font-weight:600;transition:background .15s,color .15s}
+.wl .seg input:checked+span{background:#fff;border-color:#fff;color:var(--ink)}
+.wl .seg input:focus-visible+span{outline:3px solid #8d8a9b;outline-offset:2px}
+.wl .plat.bad .seg span{border-color:#e8756e}.wl .plat .err{margin-top:8px}.wl .plat.bad .err{display:block}.wl .plat.bad .e1{display:inline}
 .wl button{height:54px;border-radius:12px;border:0;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
 .wl button:hover{background:#e9e8ef}
 .wl .fine{font-size:13px;color:var(--ink-copy);line-height:1.5;margin:0}

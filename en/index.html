@@ -358,7 +358,7 @@ wf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(wf);
   if(d.get('nl'))mlSend(ML_NL,{'fields[email]':d.get('e').trim(),'fields[name]':d.get('n').trim()}).catch(()=>{});
   const body=d.get('w')+'\n\n'+d.get('n')+'\n'+d.get('e')+(d.get('nl')?'\n'+WISH_NL:'');
   const viaMail=()=>{location.href='mailto:hey@cornnector.com?subject='+encodeURIComponent('Cornnector: '+d.get('t'))+'&body='+encodeURIComponent(body);};
-  const btn=wf.querySelector('button[type=submit]');btn.disabled=true;d.append('lang',document.documentElement.lang);
+  const btn=wf.querySelector('button[type=submit]');btn.disabled=true;d.append('lang',document.documentElement.lang);d.append('dauer',String(Math.round(performance.now())));
   // Versand über senden.php (Mittwald). Ohne PHP (GitHub Pages, lokal) öffnet sich wie bisher das Mailprogramm.
   fetch(WISH_URL,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(j=>{
     btn.disabled=false;if(!j||!j.ok){viaMail();return;}
@@ -401,7 +401,7 @@ wl.addEventListener('submit',e=>{
     .then(()=>{box.querySelector('.okmail').textContent=m;box.classList.add('sent');const ok=box.querySelector('.ok');ok.focus({preventScroll:true});ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});})
     .catch(err=>{
       // Uns Bescheid geben, damit wir die Person von Hand eintragen können (über senden.php, nur auf dem Server mit PHP)
-      try{const r=new FormData();r.append('t','Warteliste-Fehler');r.append('n',n);r.append('e',m);r.append('lang',document.documentElement.lang);
+      try{const r=new FormData();r.append('t','Warteliste-Fehler');r.append('n',n);r.append('e',m);r.append('lang',document.documentElement.lang);r.append('dauer',String(Math.round(performance.now())));
         r.append('w','Die Anmeldung bei MailerLite hat nicht geklappt. Bitte von Hand eintragen.\n\nBeta: '+(beta?'ja ('+plat+')':'nein')+'\nFehler: '+((err&&(err.name+': '+err.message))||'unbekannt')+'\nBrowser: '+navigator.userAgent);
         fetch(WISH_URL,{method:'POST',body:r,keepalive:true}).catch(()=>{});}catch(_){}
       fail.querySelector('.wlmail').href='mailto:hey@cornnector.com?subject='+encodeURIComponent(WL_FB.subj)+'&body='+encodeURIComponent(WL_FB.body.replace('{n}',n).replace('{m}',m).replace('{b}',beta?WL_FB.yes+' ('+plat+')':WL_FB.no));

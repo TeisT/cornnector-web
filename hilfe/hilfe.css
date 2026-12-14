@@ -15,6 +15,15 @@ a{color:var(--head)}
 .brand span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-copy);border-left:1px solid #3a3846;padding-left:12px}
 .back{color:#fff;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #3a3846;border-radius:999px;padding:7px 14px;white-space:nowrap}
 .back:hover{background:#26242e}
+/* Sprachumschalter wie auf der Website */
+.right{display:flex;align-items:center;gap:14px}
+.back .s{display:none}
+@media (max-width:640px){.back .s{display:inline}}
+.lang{display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:#2c2a35;font-size:12px;font-weight:700;letter-spacing:.06em}
+.lang a{color:#a9a6b6;text-decoration:none;padding:6px 11px;border-radius:999px;line-height:1;transition:background .15s,color .15s}
+.lang a:hover{color:#fff}
+.lang a[aria-current]{background:#fff;color:var(--ink)}
+.lang a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;padding-top:48px;padding-bottom:80px}
 /* Kapitel-Liste */
 .side .chap{position:sticky;top:96px}
@@ -98,11 +107,16 @@ footer a:hover{text-decoration:underline}
   .chap summary::after{content:"Inhalt";font-size:12px;letter-spacing:.1em;color:var(--head)}
   .chap[open] summary{margin-bottom:10px}
   .chap[open] summary::after{content:"Schließen"}
+  html[lang=en] .chap summary::after{content:"Contents"}
+  html[lang=en] .chap[open] summary::after{content:"Close"}
   .anc{display:none}
 }
 @media (max-width:640px){
   .brand span{display:none}
   .back{font-size:13px;padding:6px 12px}
+  .right{gap:8px}
+  .back .l{display:none}
+  .lang a{padding:6px 9px}
   body{font-size:16px}
   .lead{font-size:18px}
   .shot{grid-template-columns:1fr;gap:18px}

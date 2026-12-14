@@ -353,11 +353,10 @@ footer .fl{color:#fff;text-decoration:none;font-weight:600}footer .fl:hover{text
 .iphone .scr-box{height:100%;border-radius:44px;overflow:hidden;position:relative;background:#f5f5f7}
 .iphone .scr-art{position:absolute;top:0;left:50%;height:100%;aspect-ratio:640/1391;transform:translateX(-50%)}
 .iphone .scr-art .scr-img{border-radius:0}
-.hub-bar{position:absolute;left:calc(47/640*100%);top:calc(671/1391*100%);width:calc(459/640*100%);height:calc(14/1391*100%);background:#fff;display:none}
-.hub-bar::before{content:"";position:absolute;left:calc(2/459*100%);right:0;top:calc(2.7/14*100%);bottom:calc(1.7/14*100%);background:#eff0f3;border-radius:9px 0 0 9px}
-.hub-bar i{position:absolute;left:calc(2/459*100%);top:calc(2.5/14*100%);bottom:calc(1.5/14*100%);width:calc(455/459*100%);background:#0f0f0f;border-radius:9px;animation:hub-bar 1.6s cubic-bezier(.2,.8,.2,1) .5s both}
-.hub-late{position:absolute;left:calc(539/640*100%);top:calc(881/1391*100%);width:calc(57/640*100%);aspect-ratio:1;background:radial-gradient(closest-side,transparent 70%,#fff 73% 97%,transparent 100%);display:none;animation:hub-late 1.2s ease-in-out 2.1s infinite;opacity:0}
-@keyframes hub-bar{from{width:0}}
+.hub-bar{position:absolute;left:calc(48/640*100%);top:calc(673/1391*100%);width:calc(462/640*100%);height:calc(11/1391*100%);display:none}
+.hub-bar i{position:absolute;right:0;top:0;bottom:0;width:0;background:#efeff3;border-radius:6px;animation:hub-bar 1.6s cubic-bezier(.2,.8,.2,1) .5s both}
+.hub-late{position:absolute;left:calc(539/640*100%);top:calc(838/1391*100%);width:calc(57/640*100%);aspect-ratio:1;background:radial-gradient(closest-side,transparent 70%,#fff 73% 97%,transparent 100%);display:none;animation:hub-late 1.2s ease-in-out 2.1s infinite;opacity:0}
+@keyframes hub-bar{from{width:100%}}
 @keyframes hub-late{50%{opacity:.6}}
 @media (prefers-reduced-motion:no-preference){.hub-bar,.hub-late{display:block}}
 /* Foto hinter dem iPhone, je Viewport aus Figma (Seite Anleitung). Ab 901 px am iPhone verankert (Werte = Lage im Frame, iPhone-Breite = 100 %),
